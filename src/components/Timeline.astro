@@ -1,0 +1,13 @@
+---
+interface Props { first: boolean; last: boolean }
+const { first, last } = Astro.props;
+---
+<div class="flex w-5 flex-col items-center" aria-hidden="true">
+  {first
+    ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="-mb-1 text-muted-foreground"><path d="m6 15 6-6 6 6"/></svg>
+    : <div class="h-[1.6px] w-2 bg-muted-foreground"></div>}
+  <div class="w-[1.6px] flex-1 bg-border"></div>
+  {last
+    ? <div class="h-2 w-2 rounded-full border-2 border-muted-foreground"></div>
+    : <div class="h-[1.6px] w-2 bg-muted-foreground"></div>}
+</div>

@@ -1,0 +1,9 @@
+---
+import { PROFILE } from "../constants/profile";
+---
+<footer class="no-print border-t border-border-lighter px-3">
+  <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 border-x border-border-lighter p-4 text-sm text-muted-foreground sm:p-6">
+    <p>© {new Date().getFullYear()} {PROFILE.name}</p>
+    <a class="hover:text-foreground" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+  </div>
+</footer>

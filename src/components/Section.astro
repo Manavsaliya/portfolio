@@ -1,0 +1,12 @@
+---
+interface Props { title?: string; id?: string; top?: boolean; bottom?: boolean }
+const { title, id, top = false, bottom = false } = Astro.props;
+---
+<section id={id} class:list={["border-b border-border-lighter px-3", bottom && "border-b-0"]}>
+  <div class="relative mx-auto w-full max-w-3xl border-x border-border-lighter p-4 sm:p-6">
+    {!top && <div class="box-shadow absolute top-0 right-0 h-2 w-2 translate-x-[4.5px] -translate-y-[4.5px] rounded-xs border border-border bg-white dark:bg-black"></div>}
+    {!bottom && <div class="box-shadow absolute bottom-0 left-0 z-10 h-2 w-2 -translate-x-[4.5px] translate-y-[4.5px] rounded-xs border border-border bg-white dark:bg-black"></div>}
+    {title && <h2 class="select-none text-xs font-semibold uppercase tracking-widest text-muted-foreground">{title}</h2>}
+    <div class:list={[title && "pt-6"]}><slot /></div>
+  </div>
+</section>
