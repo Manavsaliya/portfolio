@@ -5,6 +5,7 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://manavsaliya.dev",
   output: "static",
+  redirects: { "/resume": "/" },
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });
